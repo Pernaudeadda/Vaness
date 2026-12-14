@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8e8e9">
+  <meta name="description" content="Une lettre spéciale pour Vanessa.">
+  <title>Pour Vanessa ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --rose:#c66d7e; --deep:#91485b; --cream:#fffaf4; --ink:#5c4548; }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; min-height:100vh; color:var(--ink); overflow-x:hidden;
+      background:radial-gradient(ellipse at 20% 15%,#fff 0,transparent 42%),
+                 linear-gradient(135deg,#f8e8e9,#f6e9df 55%,#fceff0);
+      font-family:"DM Sans",sans-serif;
+    }
+    .petals { position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0; }
+    .petal { position:absolute; top:-40px; color:#d98b9a; opacity:.55; animation:fall linear infinite; }
+    @keyframes fall { to { transform:translate3d(35px,110vh,0) rotate(540deg); opacity:.05; } }
+    main { position:relative; z-index:1; min-height:100vh; display:grid; place-items:center; padding:28px 16px; }
+    .intro { width:min(100%,520px); text-align:center; transition:opacity .6s,transform .6s; }
+    .eyebrow { color:var(--deep); letter-spacing:.22em; text-transform:uppercase; font-size:.7rem; font-weight:600; }
+    h1 { font:600 clamp(2.7rem,10vw,4.4rem)/1.05 "Dancing Script",cursive; color:var(--deep); margin:14px 0 8px; }
+    .subtitle { color:#886c70; font-size:.98rem; margin:0 0 25px; }
+    .envelope-wrap { display:grid; place-items:center; padding:24px 0 18px; }
+    .envelope {
+      position:relative; width:min(82vw,330px); height:205px; border:0; cursor:pointer;
+      background:#d995a0; border-radius:5px 5px 12px 12px;
+      box-shadow:0 22px 45px #92596930; transition:transform .25s;
+      perspective:800px;
+    }
+    .envelope:hover { transform:translateY(-5px); }
+    .env-back { position:absolute; inset:0; background:#e9b4b8; border-radius:5px 5px 12px 12px; }
+    .letter-peek { position:absolute; width:84%; height:150px; left:8%; top:8px; background:#fffaf2; border-radius:4px; display:grid; place-items:center; color:var(--deep); font:600 1.9rem "Dancing Script",cursive; transition:transform .8s; }
+    .flap { position:absolute; inset:0; transform-origin:top; background:#cf8794; clip-path:polygon(0 0,100% 0,50% 60%); z-index:4; transition:transform .8s; }
+    .pocket { position:absolute; inset:0; background:linear-gradient(145deg,transparent 49.5%,#d58e9a 50%),linear-gradient(215deg,transparent 49.5%,#e6aab1 50%); clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%); z-index:3; border-radius:5px 5px 12px 12px; }
+    .seal { position:absolute; z-index:5; left:50%; top:54%; transform:translate(-50%,-50%); width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#a94f65;color:white;font-size:1.35rem;box-shadow:0 3px 8px #74344855; }
+    .envelope.open .flap { transform:rotateX(180deg); z-index:1; }
+    .envelope.open .letter-peek { transform:translateY(-105px); }
+    .hint { color:#9b747b; font-size:.83rem; margin-top:8px; }
+    .letter-section { display:none; width:min(100%,720px); animation:appear .9s ease both; }
+    .letter-section.show { display:block; }
+    @keyframes appear { from {opacity:0;transform:translateY(22px)} to {opacity:1;transform:none} }
+    .paper {
+      position:relative; background:linear-gradient(135deg,#fffdf8,#fff8ef);
+      border:1px solid #eadbd0; border-radius:8px; padding:clamp(25px,6vw,58px);
+      box-shadow:0 24px 70px #80505b25;
+    }
+    .paper:before { content:""; position:absolute; inset:10px; border:1px solid #f0e4d9; pointer-events:none; border-radius:4px; }
+    .letter-top { text-align:center; color:#b77a83; font-size:1.2rem; letter-spacing:.35em; }
+    .paper h2 { text-align:center; font:600 clamp(2.2rem,8vw,3.5rem) "Dancing Script",cursive; color:var(--deep); margin:10px 0 28px; }
+    .body-copy { position:relative; font:400 clamp(1.03rem,2.7vw,1.16rem)/1.95 "Playfair Display",serif; color:#655052; }
+    .body-copy p { margin:0 0 17px; }
+    .body-copy .strong { color:#a64f66; font-style:italic; }
+    .signature { text-align:right; margin-top:30px; color:var(--deep); font:600 2rem "Dancing Script",cursive; }
+    .signature small { display:block; font:500 .78rem "DM Sans",sans-serif; color:#98777a; margin-bottom:5px; }
+    .actions { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:22px; }
+    .btn { border:1px solid #d9a1aa; background:#fff9f7; color:var(--deep); padding:12px 18px; border-radius:30px; font:600 .9rem "DM Sans",sans-serif; cursor:pointer; }
+    .btn.primary { background:var(--deep); color:white; border-color:var(--deep); }
+    .footer { text-align:center; color:#a17d82; font-size:.75rem; margin-top:24px; }
+    @media (prefers-reduced-motion:reduce) { *,*:before,*:after { animation-duration:.01ms!important; transition-duration:.01ms!important; } }
+  </style>
+</head>
+<body>
+  <div class="petals" id="petals" aria-hidden="true"></div>
+  <main>
+    <section class="intro" id="intro">
+      <div class="eyebrow">Une petite attention, rien que pour toi</div>
+      <h1>Pour Vanessa</h1>
+      <p class="subtitle">J'ai quelques mots que j'aimerais te confier…</p>
+      <div class="envelope-wrap">
+        <button class="envelope" id="envelope" aria-label="Ouvrir la lettre pour Vanessa">
+          <div class="env-back"></div>
+          <div class="letter-peek">Pour Vanessa <span>♥</span></div>
+          <div class="flap"></div>
+          <div class="pocket"></div>
+          <div class="seal">♥</div>
+        </button>
+      </div>
+      <div class="hint">Appuie sur l'enveloppe pour découvrir ton message</div>
+    </section>
+
+    <section class="letter-section" id="letter" aria-live="polite">
+      <article class="paper">
+        <div class="letter-top">♡ &nbsp; ♡ &nbsp; ♡</div>
+        <h2>À toi, Vanessa</h2>
+        <div class="body-copy" id="letterText">
+          <p>Vanessa,</p>
+          <p>Il y a des choses qu'on ne dit pas toujours facilement avec des mots, mais que le cœur ressent profondément.</p>
+          <p>Je ne sais pas exactement à quel moment tu as commencé à occuper autant mes pensées, mais je sais que tu es devenue une personne particulière à mes yeux.</p>
+          <p>Ton sourire, ta façon d'être, nos échanges et ces petits moments de complicité me donnent envie de te découvrir davantage.</p>
+          <p>Je ne suis pas là pour te promettre un amour parfait ni pour te raconter de belles histoires. Je veux simplement être sincère avec toi.</p>
+          <p>J'aimerais apprendre à connaître tes rêves, tes joies, tes peines, tes qualités et même tes petits défauts. J'aimerais partager avec toi des moments simples, rire ensemble et construire progressivement une belle complicité.</p>
+          <p>Je ne veux rien précipiter. Je souhaite simplement te donner une place dans mon univers et découvrir si nos deux cœurs peuvent écrire une belle histoire.</p>
+          <p>Vanessa, si je devais résumer tout cela en quelques mots, je dirais simplement que tu me plais énormément et que j'aimerais beaucoup être une belle raison de ton sourire.</p>
+          <p class="strong"><strong>Tu es une personne que j'aimerais apprendre à aimer davantage, jour après jour. ❤️</strong></p>
+        </div>
+        <div class="signature"><small>Avec toute ma sincérité,</small>Pernaude ❤️</div>
+      </article>
+      <div class="actions">
+        <button class="btn primary" id="readAgain">Relire ma lettre</button>
+        <button class="btn" id="back">Revenir à l'enveloppe</button>
+      </div>
+      <div class="footer">Une pensée douce, simplement pour toi. ♡</div>
+    </section>
+  </main>
+  <script>
+    const petals = document.getElementById('petals');
+    for (let i=0;i<18;i++) {
+      const p=document.createElement('span'); p.className='petal'; p.textContent=['✿','♥','❀'][i%3];
+      p.style.left=Math.random()*100+'%'; p.style.animationDuration=(12+Math.random()*15)+'s';
+      p.style.animationDelay=(-Math.random()*22)+'s'; p.style.fontSize=(10+Math.random()*13)+'px'; petals.appendChild(p);
+    }
+    const envelope=document.getElementById('envelope');
+    const intro=document.getElementById('intro');
+    const letter=document.getElementById('letter');
+    function openLetter() {
+      envelope.classList.add('open');
+      setTimeout(()=>{intro.style.display='none';letter.classList.add('show');window.scrollTo({top:0,behavior:'smooth'});},850);
+    }
+    envelope.addEventListener('click',openLetter);
+    document.getElementById('back').addEventListener('click',()=>{
+      letter.classList.remove('show');intro.style.display='block';envelope.classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});
+    });
+    document.getElementById('readAgain').addEventListener('click',()=>{
+      const paper=document.querySelector('.paper');paper.style.animation='none';void paper.offsetWidth;paper.style.animation='appear .8s ease both';
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+  </script>
+</body>
+</html>
